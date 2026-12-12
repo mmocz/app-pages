@@ -1,38 +1,81 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Support and privacy pages for portfolio apps.">
-    <title>App Pages</title>
-    <link rel="stylesheet" href="templates/styles.css">
-  </head>
-  <body>
-    <main>
-      <header>
-        <h1>App Pages</h1>
-        <p class="meta">Support and privacy information for our apps.</p>
-      </header>
-      <h2>Řidičák Prakticky</h2>
-      <p><a href="apps/ridicak-prakticky/">O aplikaci</a> · <a href="apps/ridicak-prakticky/support/">Podpora</a> · <a href="apps/ridicak-prakticky/privacy/">Soukromí</a> · <a href="apps/ridicak-prakticky/sources/">Zdroje</a></p>
-      <h2>Network Compass</h2>
-      <p><a href="apps/network-compass/">About</a> · <a href="apps/network-compass/support/">Support &amp; contact</a> · <a href="apps/network-compass/privacy/">Privacy policy</a></p>
-      <h2>Wireless Mic</h2>
-      <p><a href="apps/wireless-mic/">About</a> · <a href="apps/wireless-mic/support/">Support</a> · <a href="apps/wireless-mic/privacy/">Privacy policy</a></p>
-      <h2>Subtle Markdown</h2>
-      <p><a href="apps/subtle-markdown/">About</a> · <a href="apps/subtle-markdown/support/">Support</a> · <a href="apps/subtle-markdown/privacy/">Privacy policy</a></p>
-      <h2>CalcCanvas</h2>
-      <p><a href="apps/calccanvas/">About</a> · <a href="apps/calccanvas/support/">Support</a> · <a href="apps/calccanvas/privacy/">Privacy policy</a></p>
-      <h2>First Rhythm</h2>
-      <p><a href="apps/first-rhythm/support/">Support</a> · <a href="apps/first-rhythm/privacy/">Privacy policy</a></p>
-      <h2>Svalbard Map</h2>
-      <p><a href="apps/svalbard-map/support/">Support</a> · <a href="apps/svalbard-map/privacy/">Privacy policy</a></p>
-      <h2>Farinora</h2>
-      <p><a href="apps/farinora/support/">Support</a> · <a href="apps/farinora/privacy/">Privacy policy</a></p>
-      <h2>Zbroják do kapsy</h2>
-      <p><a href="apps/zbrojak/support/">Support</a> · <a href="apps/zbrojak/privacy/">Privacy policy</a></p>
-      <h2>TopoWave</h2>
-      <p><a href="apps/topowave/support/">Support</a> · <a href="apps/topowave/privacy/">Privacy policy</a></p>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App support &amp; privacy · Adam Zemančík</title>
+<meta name="description" content="Get help with an app, contact the developer or find the privacy policy for your app.">
+<style>
+:root{color-scheme:light dark;--paper:#f5f6f2;--ink:#152b2a;--sub:#4c615e;--accent:#006956;--card:white;--line:#dce4df;--tint:#d9f3e8}
+@media(prefers-color-scheme:dark){:root{--paper:#101a1a;--ink:#f1f8f6;--sub:#b3cbc5;--accent:#7be0be;--card:#172524;--line:#334644;--tint:#203e36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(920px,91%);margin:clamp(30px,6vw,82px) auto}
+header{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.04;letter-spacing:-.05em;margin:12px 0}
+h2{font-size:1.1rem;letter-spacing:-.02em}
+p{color:var(--sub);max-width:60ch}
+small{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:var(--accent)}
+a{display:inline-block;color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px;padding:8px 0}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input{width:100%;border:1px solid var(--line);border-radius:12px;font:inherit;color:inherit;background:var(--card);padding:13px 18px;margin:0 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 clamp(16px,3vw,30px)}
+article{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+article:last-child{border:0}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;font-size:.94rem}
+nav a:first-child{font-weight:650}
+nav a:last-child,header>a{display:inline-block;background:var(--tint);padding:8px 15px;border-radius:20px;text-decoration:none;font-weight:600}
+nav a:last-child:hover,header>a:hover{text-decoration:underline}
+aside{margin-top:24px;border-left:3px solid var(--accent);padding:4px 20px}
+aside p{max-width:74ch;margin-top:8px}
+footer{padding:26px 0;color:var(--sub);font-size:.92rem}
+[hidden]{display:none}
+@media(max-width:680px){article{display:block}nav{margin-top:6px;gap:5px 15px}nav a{min-height:42px}header{gap:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>Adam Zemančík</small><h1>App support &amp; privacy</h1>
+<p>Choose an app to get help, read its privacy policy or email me.</p></div>
+<a href="mailto:info@sdilejslunce.cz?subject=App%20support">Contact support ↗</a></header>
+<input hidden id="search" type="search" placeholder="Find an app" aria-label="Find an app">
+<p role="status" id="empty" hidden>No matches. Check the spelling or email me below.</p>
+<section aria-label="App directory">
+<article id="brain-feed"><h2>Brain Feed</h2><nav aria-label="Brain Feed"><a href="https://mmocz.github.io/legal_documents/brain-feed/support.html">Support</a><a href="https://mmocz.github.io/legal_documents/brain-feed/privacy.html">Privacy</a><a href="https://mmocz.github.io/legal_documents/brain-feed/terms.html">Terms</a><a href="https://mmocz.github.io/legal_documents/brain-feed/account-deletion.html">Delete account</a><a href="mailto:info@sdilejslunce.cz?subject=Brain%20Feed%20support">Email</a></nav></article>
+<article id="calccanvas"><h2>CalcCanvas</h2><nav aria-label="CalcCanvas"><a href="apps/calccanvas/support/">Support</a><a href="apps/calccanvas/privacy/">Privacy</a><a href="apps/calccanvas/">About</a><a href="mailto:info@sdilejslunce.cz?subject=CalcCanvas%20support">Email</a></nav></article>
+<article id="farinora"><h2>Farinora</h2><nav aria-label="Farinora"><a href="apps/farinora/support/">Support</a><a href="apps/farinora/privacy/">Privacy</a><a href="mailto:info@sdilejslunce.cz?subject=Farinora%20support">Email</a></nav></article>
+<article id="first-rhythm"><h2>First Rhythm</h2><nav aria-label="First Rhythm"><a href="apps/first-rhythm/support/">Support</a><a href="apps/first-rhythm/privacy/">Privacy</a><a href="mailto:info@sdilejslunce.cz?subject=First%20Rhythm%20support">Email</a></nav></article>
+<article id="network-compass"><h2>Network Compass</h2><nav aria-label="Network Compass"><a href="apps/network-compass/support/">Support</a><a href="apps/network-compass/privacy/">Privacy</a><a href="apps/network-compass/">About</a><a href="mailto:info@sdilejslunce.cz?subject=Network%20Compass%20support">Email</a></nav></article>
+<article id="readtempo"><h2>ReadTempo</h2><nav aria-label="ReadTempo"><a href="#readtempo-help">Support</a><a href="mailto:info@sdilejslunce.cz?subject=ReadTempo%20support">Email</a></nav></article>
+<article id="ridicak-prakticky" lang="cs"><h2>Řidičák Prakticky</h2><nav aria-label="Řidičák Prakticky"><a href="apps/ridicak-prakticky/support/">Podpora</a><a href="apps/ridicak-prakticky/privacy/">Soukromí</a><a href="apps/ridicak-prakticky/">O aplikaci</a><a href="apps/ridicak-prakticky/sources/">Zdroje</a><a href="mailto:info@sdilejslunce.cz?subject=%C5%98idi%C4%8D%C3%A1k%20Prakticky%20%E2%80%93%20podpora">Napsat</a></nav></article>
+<article id="signalpath"><h2>SignalPath</h2><nav aria-label="SignalPath"><a href="apps/signalpath/support/">Support</a><a href="apps/signalpath/privacy/">Privacy</a><a href="apps/signalpath/">About</a><a href="mailto:info@sdilejslunce.cz?subject=SignalPath%20support">Email</a></nav></article>
+<article id="subtle-markdown"><h2>Subtle Markdown</h2><nav aria-label="Subtle Markdown"><a href="apps/subtle-markdown/support/">Support</a><a href="apps/subtle-markdown/privacy/">Privacy</a><a href="apps/subtle-markdown/">About</a><a href="mailto:info@sdilejslunce.cz?subject=Subtle%20Markdown%20support">Email</a></nav></article>
+<article id="svalbard-map"><h2>Svalbard Map</h2><nav aria-label="Svalbard Map"><a href="apps/svalbard-map/support/">Support</a><a href="apps/svalbard-map/privacy/">Privacy</a><a href="mailto:info@sdilejslunce.cz?subject=Svalbard%20Map%20support">Email</a></nav></article>
+<article id="topowave"><h2>TopoWave</h2><nav aria-label="TopoWave"><a href="apps/topowave/support/">Support</a><a href="apps/topowave/privacy/">Privacy</a><a href="mailto:info@sdilejslunce.cz?subject=TopoWave%20support">Email</a></nav></article>
+<article id="wireless-mic"><h2>Wireless Mic</h2><nav aria-label="Wireless Mic"><a href="apps/wireless-mic/support/">Support</a><a href="apps/wireless-mic/privacy/">Privacy</a><a href="apps/wireless-mic/">About</a><a href="mailto:info@sdilejslunce.cz?subject=Wireless%20Mic%20support">Email</a></nav></article>
+<article id="zbrojak" lang="cs"><h2>Zbroják do kapsy</h2><nav aria-label="Zbroják do kapsy"><a href="apps/zbrojak/support/">Podpora</a><a href="apps/zbrojak/privacy/">Soukromí</a><a href="mailto:info@sdilejslunce.cz?subject=Zbroj%C3%A1k%20do%20kapsy%20%E2%80%93%20podpora">Napsat</a></nav></article>
+</section>
+<aside id="readtempo-help">
+<h2>ReadTempo support</h2>
+<p>Choose <strong>Read &amp; Recall</strong> to practise remembering a passage or <strong>Smart Skim</strong> to find evidence for an answer. To save your results, open Progress and choose <strong>Export my progress</strong>. The export includes your writing. Share it only with people you choose.</p>
+<a href="mailto:info@sdilejslunce.cz?subject=ReadTempo%20support">Email ReadTempo support</a>
+</aside>
+<footer>For help, include the app name, your device, the software version and what happened. Please leave out private records, passwords and account details. <a href="mailto:info@sdilejslunce.cz">info@sdilejslunce.cz</a></footer>
+</main>
+<script>
+const input=document.querySelector('#search'), rows=[...document.querySelectorAll('article')];
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function filter(){
+const q=fold(input.value);
+for(const row of rows)row.hidden=!fold(row.querySelector('h2').textContent).includes(q);
+document.querySelector('#empty').hidden=rows.some(row=>!row.hidden);
+document.querySelector('#readtempo-help').hidden=document.querySelector('#readtempo').hidden;
+}
+input.hidden=false;
+input.addEventListener('input',filter);
+filter();
+</script>
+</body>
 </html>
